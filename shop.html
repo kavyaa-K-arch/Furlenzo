@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-header {
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+            text-align: center;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            padding-bottom: var(--spacing-xl);
+        }
+
+        .product-image {
+            height: 250px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+            font-family: var(--font-heading);
+            color: var(--primary-brown);
+        }
+
+        .product-meta {
+            font-size: 0.85rem;
+            color: var(--secondary-brown);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-brown);
+            margin-bottom: var(--spacing-md);
+            margin-top: auto; /* Push price to bottom */
+        }
+        
+        .add-to-cart-btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation (Duplicated) -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <button id="hamburger" class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modals (Duplicated) -->
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group">
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" required placeholder="you@example.com">
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+
+    <!-- Shop Content -->
+    <main class="container">
+        <div class="shop-header">
+            <h1>Our Collection</h1>
+            <p>Explore our exquisite range of premium furniture.</p>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+            <!-- Products injected by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Product Data - 20 Items
+        const products = [
+            { 
+                id: 1, title: 'The Monarch Chair', price: 18500, 
+                options: {
+                    'Solid Oak': {
+                        'Dark Walnut': 'images/monarch_oak_dark.png',
+                        'Natural Oak': 'https://picsum.photos/seed/monarch_oak_nat/600/600'
+                    },
+                    'Teak Wood': {
+                        'Natural Honey': 'images/monarch_teak_honey.png',
+                        'Chestnut': 'https://picsum.photos/seed/monarch_teak_chest/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 2, title: 'Artisan Dining Table', price: 65000, 
+                options: {
+                    'Teak Wood': {
+                        'Natural Honey': 'images/artisan_teak_honey.png',
+                        'Walnut Finish': 'https://picsum.photos/seed/artisan_teak_walnut/600/600'
+                    },
+                    'Mahogany': {
+                        'Espresso': 'images/artisan_mah_espresso.png',
+                        'Cherry': 'https://picsum.photos/seed/artisan_mah_cherry/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 3, title: 'Serenity Platform Bed', price: 95000, 
+                options: {
+                    'Mahogany': {
+                        'Deep Espresso': 'images/serenity_mah_espresso.png',
+                        'Classic Brown': 'https://picsum.photos/seed/serenity_mah_brown/600/600'
+                    },
+                    'Walnut': {
+                        'Matte Black': 'images/serenity_wal_black.png',
+                        'Natural Walnut': 'https://picsum.photos/seed/serenity_wal_nat/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 4, title: 'Classic Wardrobe', price: 42000, 
+                options: {
+                    'Pine Wood': {
+                        'Cream White': 'images/wardrobe_pine_cream.png',
+                        'Natural Pine': 'https://picsum.photos/seed/wardrobe_pine_nat/600/600'
+                    },
+                    'Oak': {
+                        'Charcoal': 'images/wardrobe_oak_charcoal.png',
+                        'Light Oak': 'https://picsum.photos/seed/wardrobe_oak_light/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 5, title: 'Lounge Armchair', price: 28000, 
+                options: {
+                    'Walnut': {
+                        'Mocha Fabric': 'images/lounge_wal_mocha.png',
+                        'Grey Fabric': 'https://picsum.photos/seed/lounge_wal_grey/600/600'
+                    },
+                    'Ash Wood': {
+                        'Cream Fabric': 'images/lounge_ash_cream.png',
+                        'Charcoal Fabric': 'https://picsum.photos/seed/lounge_ash_char/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 6, title: 'Heritage Grand Door', price: 55000, 
+                options: {
+                    'Solid Teak': {
+                        'Rich Chestnut': 'images/door_teak_chestnut.png',
+                        'Golden Teak': 'https://picsum.photos/seed/door_teak_gold/600/600'
+                    },
+                    'Rosewood': {
+                        'Antique Brown': 'images/door_rosewood_brown.png',
+                        'Dark Rosewood': 'https://picsum.photos/seed/door_rosewood_dark/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 7, title: 'Imperial Sofa', price: 125000, 
+                options: {
+                    'Mango Wood': {
+                        'Emerald Green': 'images/sofa_mango_emerald.png',
+                        'Ruby Red': 'https://picsum.photos/seed/sofa_mango_ruby/600/600'
+                    },
+                    'Teak': {
+                        'Navy Blue': 'images/sofa_teak_navy.png',
+                        'Beige': 'https://picsum.photos/seed/sofa_teak_beige/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 8, title: 'Minimalist Coffee Table', price: 15000, 
+                options: {
+                    'Oak': {
+                        'Natural': 'images/coffee_oak_natural.png',
+                        'White Wash': 'https://picsum.photos/seed/coffee_oak_white/600/600'
+                    },
+                    'Walnut': {
+                        'Dark Walnut': 'images/coffee_walnut_dark.png',
+                        'Espresso': 'https://picsum.photos/seed/coffee_walnut_esp/600/600'
+                    }
+                } 
+            },
+            { 
+                id: 9, title: 'Velvet Accent Chair', price: 21000, 
+                options: {
+                    'Pine Wood': {
+                        'Ruby Red': 'images/chair_pine_ruby.png',
+                        'Emerald Green': 'https://picsum.photos/seed/chair_pine_emerald/600/600'
+                    },
+                    'Rubberwood': {
+                        'Sapphire Blue': 'https://picsum.photos/seed/chair_rubber_sapph/600/600',
+                        'Charcoal': 'https://picsum.photos/seed/chair_rubber_char/600/600'
+                    }
+                } 
+            }
+        ];
+        
+        // Dynamically add products 10 to 20 with fallback image placeholders
+        const remainingTitles = [
+            'Solid Oak Bookshelf', 'Mid-Century TV Unit', 'Contemporary Recliner', 
+            'Rustique Nightstand', 'Elegance Console Table', 'Royal King Bed', 
+            'Executive Office Desk', 'Leather Chesterfield Sofa', 'Vintage Dining Chair', 
+            'Storage Ottoman', 'Floating Wall Shelves'
+        ];
+        const remainingPrices = [34000, 29000, 45000, 12000, 24000, 110000, 58000, 145000, 8500, 10500, 4500];
+        
+        for (let i = 0; i < remainingTitles.length; i++) {
+            let pId = i + 10;
+            products.push({
+                id: pId,
+                title: remainingTitles[i],
+                price: remainingPrices[i],
+                options: {
+                    'Standard Wood': {
+                        'Classic Finish': `https://picsum.photos/seed/furn${pId}_1/600/600`,
+                        'Modern Finish': `https://picsum.photos/seed/furn${pId}_2/600/600`
+                    },
+                    'Premium Wood': {
+                        'Luxury Finish': `https://picsum.photos/seed/furn${pId}_3/600/600`,
+                        'Vintage Finish': `https://picsum.photos/seed/furn${pId}_4/600/600`
+                    }
+                }
+            });
+        }
+
+        window.updateWoodSelection = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const woodSelect = document.getElementById('wood-' + productId);
+            const colorSelect = document.getElementById('color-' + productId);
+            const selectedWood = woodSelect.value;
+            
+            // Re-populate the color dropdown based on the selected wood
+            const availableColors = Object.keys(product.options[selectedWood]);
+            colorSelect.innerHTML = availableColors.map(c => `<option value="${c}">${c}</option>`).join('');
+            
+            // Trigger image update for the newly selected default color
+            updateProductImage(productId);
+        };
+
+        window.updateProductImage = function(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const woodSelect = document.getElementById('wood-' + productId);
+            const colorSelect = document.getElementById('color-' + productId);
+            
+            const selectedWood = woodSelect.value;
+            const selectedColor = colorSelect.value;
+            
+            const imgElement = document.getElementById('img-' + productId);
+            if (product.options[selectedWood] && product.options[selectedWood][selectedColor]) {
+                imgElement.src = product.options[selectedWood][selectedColor];
+            }
+        };
+
+        // Custom Add to Cart function to fetch selected values
+        window.addCustomToCart = function(productId) {
+            const product = products.find(p => p.id === productId);
+            const wood = document.getElementById('wood-' + productId).value;
+            const color = document.getElementById('color-' + productId).value;
+            const currentImage = product.options[wood][color];
+            
+            const customProduct = {
+                id: product.id,
+                title: product.title,
+                price: product.price,
+                image: currentImage,
+                wood: wood,
+                color: color
+            };
+            
+            window.addToCart(customProduct);
+        };
+
+        // Render Products
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('product-grid');
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                const initialWood = Object.keys(product.options)[0];
+                const initialColor = Object.keys(product.options[initialWood])[0];
+                const initialImage = product.options[initialWood][initialColor];
+
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img id="img-${product.id}" src="${initialImage}" alt="${product.title}">
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title" style="margin-bottom: 0.5rem;">${product.title}</h3>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                            <select id="wood-${product.id}" onchange="updateWoodSelection(${product.id})" style="flex: 1; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: var(--font-body); font-size: 0.85rem; background: var(--surface-cream);">
+                                ${Object.keys(product.options).map(w => `<option value="${w}">${w}</option>`).join('')}
+                            </select>
+                            <select id="color-${product.id}" onchange="updateProductImage(${product.id})" style="flex: 1; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: var(--font-body); font-size: 0.85rem; background: var(--surface-cream);">
+                                ${Object.keys(product.options[initialWood]).map(c => `<option value="${c}">${c}</option>`).join('')}
+                            </select>
+                        </div>
+                        <p class="product-price" style="margin-bottom: 1rem;">${window.formatINR(product.price)}</p>
+                        <button class="btn btn-primary add-to-cart-btn" onclick="addCustomToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+    </script>
+</body>
+</html>

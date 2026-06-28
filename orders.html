@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .orders-container {
+            padding: var(--spacing-xl) 0;
+            min-height: 60vh;
+        }
+
+        .order-card {
+            background: var(--surface-cream);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .order-id {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--primary-brown);
+        }
+
+        .order-status {
+            background: var(--success-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .order-status.Processing {
+            background: #F57C00;
+        }
+
+        .order-status.Cancelled {
+            background: #d32f2f;
+        }
+
+        .order-item-list {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(226, 215, 200, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group">
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" required>
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+    
+    <div id="cancel-modal" class="modal" style="text-align: center; padding: 3rem 2rem; max-width: 400px;">
+        <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #d32f2f; margin-bottom: 1rem;"></i>
+        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.5rem;">Cancel Order?</h2>
+        <p style="margin-bottom: 1rem;">Are you sure you want to cancel Order <span id="cancel-order-id" style="font-weight: bold;"></span>?</p>
+        <p style="font-size: 0.9rem; color: var(--secondary-brown); margin-bottom: 1.5rem;">This action cannot be undone.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button class="btn btn-secondary close-modal" style="flex: 1;">No, Keep It</button>
+            <button id="confirm-cancel-btn" class="btn btn-cancel" style="flex: 1; margin-top: 0;">Yes, Cancel</button>
+        </div>
+    </div>
+    <main class="container orders-container">
+        <h1>Your Orders</h1>
+        <p style="margin-bottom: var(--spacing-lg);">View and track your past orders.</p>
+        
+        <div id="orders-list">
+            <!-- Orders injected by JS -->
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const renderOrders = () => {
+                let rawOrders = JSON.parse(localStorage.getItem('furlenzo_orders')) || [];
+                
+                // Cleanup permanently stuck cancelled orders that are >10 seconds old
+                // and re-establish timers for orders cancelled less than 10s ago
+                const now = Date.now();
+                let needsSave = false;
+                const orders = rawOrders.filter(o => {
+                    if (o.status === 'Cancelled') {
+                        if (!o.cancelTimestamp || (now - o.cancelTimestamp > 10000)) {
+                            needsSave = true;
+                            return false; // Remove it permanently
+                        } else {
+                            // It is still within the 10 seconds. Set a timer to remove it!
+                            const remaining = 10000 - (now - o.cancelTimestamp);
+                            setTimeout(() => {
+                                let latestOrders = JSON.parse(localStorage.getItem('furlenzo_orders')) || [];
+                                latestOrders = latestOrders.filter(latest => latest.id !== o.id);
+                                localStorage.setItem('furlenzo_orders', JSON.stringify(latestOrders));
+                                window.location.reload();
+                            }, remaining);
+                        }
+                    }
+                    return true;
+                });
+                
+                if (needsSave) {
+                    localStorage.setItem('furlenzo_orders', JSON.stringify(orders));
+                }
+
+                const container = document.getElementById('orders-list');
+                
+                if (orders.length === 0) {
+                    container.innerHTML = '<p>You have no past orders.</p> <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">Start Shopping</a>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                
+                // Reverse to show newest first
+                orders.reverse().forEach(order => {
+                    const card = document.createElement('div');
+                    card.className = 'order-card';
+                    
+                    let itemsHtml = '';
+                    order.items.forEach(item => {
+                        itemsHtml += `
+                            <div class="order-item">
+                                <span>${item.quantity}x ${item.title}</span>
+                                <span>${window.formatINR(item.price * item.quantity)}</span>
+                            </div>
+                        `;
+                    });
+
+                    let cancelBtnHtml = '';
+                    if (order.status === 'Processing') {
+                        cancelBtnHtml = `<button class="btn-cancel" onclick="showCancelModal('${order.id}')">Cancel Order</button>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="order-header">
+                            <div>
+                                <div class="order-id">Order #${order.id}</div>
+                                <div style="font-size: 0.9rem; color: var(--secondary-brown);">Placed on: ${order.date}</div>
+                            </div>
+                            <div>
+                                <span class="order-status ${order.status}">${order.status}</span>
+                            </div>
+                        </div>
+                        <div class="order-item-list">
+                            ${itemsHtml}
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                            <div>${cancelBtnHtml}</div>
+                            <div style="font-weight: bold; font-size: 1.2rem;">Total: ${window.formatINR(order.total)}</div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+                // Attach modal handlers
+                document.querySelectorAll('#cancel-modal .close-modal').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.getElementById('cancel-modal').classList.remove('active');
+                        document.getElementById('modal-overlay').classList.remove('active');
+                    });
+                });
+            };
+
+            window.showCancelModal = function(orderId) {
+                document.getElementById('cancel-order-id').textContent = orderId;
+                document.getElementById('confirm-cancel-btn').onclick = function() {
+                    cancelOrder(orderId);
+                };
+                document.getElementById('cancel-modal').classList.add('active');
+                document.getElementById('modal-overlay').classList.add('active');
+            };
+
+            window.cancelOrder = function(orderId) {
+                let currentOrders = JSON.parse(localStorage.getItem('furlenzo_orders')) || [];
+                const orderIndex = currentOrders.findIndex(o => o.id === orderId);
+                if (orderIndex > -1) {
+                    // Update to 'Cancelled' visually and add timestamp
+                    currentOrders[orderIndex].status = 'Cancelled';
+                    currentOrders[orderIndex].cancelTimestamp = Date.now();
+                    localStorage.setItem('furlenzo_orders', JSON.stringify(currentOrders));
+                }
+                document.getElementById('cancel-modal').classList.remove('active');
+                document.getElementById('modal-overlay').classList.remove('active');
+                renderOrders();
+
+                // Wait exactly 10 seconds, then remove the order and refresh the page
+                setTimeout(() => {
+                    let ordersAfterWait = JSON.parse(localStorage.getItem('furlenzo_orders')) || [];
+                    ordersAfterWait = ordersAfterWait.filter(o => o.id !== orderId);
+                    localStorage.setItem('furlenzo_orders', JSON.stringify(ordersAfterWait));
+                    window.location.reload();
+                }, 10000);
+            };
+
+            renderOrders();
+        });
+    </script>
+</body>
+</html>

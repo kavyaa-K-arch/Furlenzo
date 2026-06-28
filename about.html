@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .about-section {
+            padding: var(--spacing-xl) 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .about-content p {
+            margin-bottom: var(--spacing-md);
+            font-size: 1.1rem;
+            color: var(--secondary-brown);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: var(--surface-cream);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--primary-brown);
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group">
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" required>
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+
+    <!-- About Content -->
+    <main class="container">
+        <section class="about-section">
+            <div class="about-content">
+                <h1>Our Story</h1>
+                <p>Since 1998, Furlenzo has been synonymous with unparalleled craftsmanship and timeless design. What started as a humble workshop in the heart of the city has blossomed into a premier destination for those seeking furniture that is both functional and extraordinary.</p>
+                <p>We believe that furniture is not just about filling a space; it's about creating an environment that reflects your personality and stands the test of time. That's why we source only the finest sustainable woods and employ master artisans who pour their heart into every piece.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Craftsmanship">
+            </div>
+        </section>
+
+        <section style="padding-bottom: var(--spacing-xl);">
+            <h2 style="text-align: center;">Why Choose Furlenzo?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-tree"></i>
+                    <h3>Sustainable Woods</h3>
+                    <p>Ethically sourced Oak, Teak, and Walnut.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-hammer"></i>
+                    <h3>Master Craftsmanship</h3>
+                    <p>Hand-finished by experienced artisans.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-couch"></i>
+                    <h3>Timeless Design</h3>
+                    <p>Pieces that look beautiful in any era.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

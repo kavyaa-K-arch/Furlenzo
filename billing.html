@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Checkout - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--spacing-xl);
+            padding: var(--spacing-xl) 0;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                order: -1;
+            }
+        }
+
+        .checkout-section {
+            background: var(--surface-cream);
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-cream);
+            font-family: var(--font-body);
+        }
+
+        .form-row {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            background: var(--bg-cream);
+            transition: background var(--transition-fast);
+        }
+
+        .payment-option:hover {
+            background: var(--surface-cream);
+        }
+
+        .payment-option input {
+            margin-right: 1rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-title {
+            flex-grow: 1;
+            padding-right: 1rem;
+        }
+
+        .summary-totals {
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 2px solid var(--primary-brown);
+        }
+
+        .totals-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .totals-row.grand-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-brown);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group">
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" required>
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+
+    <div id="thank-you-modal" class="modal" style="text-align: center; padding: 3rem 2rem; max-width: 400px;">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--primary-brown); margin-bottom: 1rem;"></i>
+        <h2 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.5rem;">Thank You!</h2>
+        <p style="margin-bottom: 1rem;">Your order has been placed successfully.</p>
+        <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 1.5rem;">Order ID: <span id="thank-you-order-id" style="color: var(--primary-brown);"></span></p>
+        <p style="font-size: 0.9rem; color: var(--secondary-brown);">Redirecting to your orders...</p>
+    </div>
+
+    <main class="container checkout-container">
+        <!-- Billing Details -->
+        <div class="checkout-form">
+            <h1>Checkout</h1>
+            <p style="margin-bottom: var(--spacing-lg);">Please enter your details to complete your order.</p>
+
+            <form id="checkout-form">
+                <div class="checkout-section">
+                    <h2>Shipping Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address Line 1</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" id="billing-state" list="state-options" placeholder="Type to search state..." required autocomplete="off">
+                            <datalist id="state-options"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="billing-city" list="city-options" placeholder="Type to search city..." required autocomplete="off">
+                            <datalist id="city-options"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>PIN Code</label>
+                            <input type="text" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Payment Method</h2>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card" checked>
+                        <span><i class="fas fa-credit-card"></i> Credit/Debit Card</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="upi">
+                        <span><i class="fas fa-mobile-alt"></i> UPI</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="netbanking">
+                        <span><i class="fas fa-university"></i> Net Banking</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-checkout" style="width: 100%;">
+                    Proceed to Checkout <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary checkout-section" style="height: fit-content; position: sticky; top: 100px;">
+            <h2>Order Summary</h2>
+            <div id="checkout-items" style="margin-top: 1rem;"></div>
+            
+            <div class="summary-totals">
+                <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="checkout-subtotal">₹0</span>
+                </div>
+                <div class="totals-row" style="color: var(--secondary-brown); font-size: 0.95rem;">
+                    <span>GST (18%)</span>
+                    <span id="checkout-gst">₹0</span>
+                </div>
+                <div class="totals-row grand-total">
+                    <span>Total</span>
+                    <span id="checkout-total">₹0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="india_data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup India Data Dropdowns
+            const stateInput = document.getElementById('billing-state');
+            const stateDatalist = document.getElementById('state-options');
+            const cityInput = document.getElementById('billing-city');
+            const cityDatalist = document.getElementById('city-options');
+
+            // Populate States
+            if (typeof indiaData !== 'undefined') {
+                const states = Object.keys(indiaData).sort();
+                states.forEach(state => {
+                    const option = document.createElement('option');
+                    option.value = state;
+                    stateDatalist.appendChild(option);
+                });
+
+                // Handle State Change to populate Cities
+                stateInput.addEventListener('input', (e) => {
+                    const selectedState = e.target.value;
+                    cityDatalist.innerHTML = ''; // Clear previous cities
+                    cityInput.value = ''; // Reset city selection
+                    
+                    if (indiaData[selectedState]) {
+                        const cities = indiaData[selectedState].sort();
+                        cities.forEach(city => {
+                            const option = document.createElement('option');
+                            option.value = city;
+                            cityDatalist.appendChild(option);
+                        });
+                    }
+                });
+            }
+            const renderCheckout = () => {
+                const cart = JSON.parse(localStorage.getItem('furlenzo_cart')) || [];
+                const itemsContainer = document.getElementById('checkout-items');
+                
+                if (cart.length === 0) {
+                    itemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+                    return;
+                }
+
+                let subtotal = 0;
+                itemsContainer.innerHTML = '';
+                
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    const el = document.createElement('div');
+                    el.className = 'summary-item';
+                    el.innerHTML = `
+                        <div class="summary-title">
+                            <div style="font-weight: 500;">${item.title} (x${item.quantity})</div>
+                            <div style="font-size: 0.8rem; color: var(--secondary-brown);">${item.wood}</div>
+                        </div>
+                        <div>${window.formatINR(item.price * item.quantity)}</div>
+                    `;
+                    itemsContainer.appendChild(el);
+                });
+
+                const gst = subtotal * 0.18;
+                const total = subtotal + gst;
+
+                document.getElementById('checkout-subtotal').textContent = window.formatINR(subtotal);
+                document.getElementById('checkout-gst').textContent = window.formatINR(gst);
+                document.getElementById('checkout-total').textContent = window.formatINR(total);
+            };
+
+            renderCheckout();
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const cart = JSON.parse(localStorage.getItem('furlenzo_cart')) || [];
+                if(cart.length === 0) {
+                    alert('Cart is empty!');
+                    return;
+                }
+                
+                const user = JSON.parse(localStorage.getItem('furlenzo_user'));
+                if(!user) {
+                    alert('Please log in to place an order.');
+                    document.getElementById('auth-modal').classList.add('active');
+                    document.getElementById('modal-overlay').classList.add('active');
+                    return;
+                }
+
+                // Create Order
+                const subtotal = cart.reduce((t, i) => t + (i.price * i.quantity), 0);
+                const total = subtotal + (subtotal * 0.18);
+                const newOrder = {
+                    id: 'ORD-' + Math.floor(Math.random() * 1000000),
+                    date: new Date().toLocaleDateString(),
+                    items: cart,
+                    total: total,
+                    status: 'Processing'
+                };
+
+                const orders = JSON.parse(localStorage.getItem('furlenzo_orders')) || [];
+                orders.push(newOrder);
+                localStorage.setItem('furlenzo_orders', JSON.stringify(orders));
+                
+                // Clear Cart
+                localStorage.setItem('furlenzo_cart', JSON.stringify([]));
+                
+                // Show Thank You Modal
+                document.getElementById('thank-you-order-id').textContent = newOrder.id;
+                document.getElementById('thank-you-modal').classList.add('active');
+                document.getElementById('modal-overlay').classList.add('active');
+                
+                // Redirect after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'orders.html';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

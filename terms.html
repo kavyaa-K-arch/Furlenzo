@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .policy-container {
+            padding: var(--spacing-xl) 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .policy-container h1 { margin-bottom: var(--spacing-lg); text-align: center; }
+        .policy-container h2 { margin-top: var(--spacing-lg); margin-bottom: var(--spacing-sm); font-size: 1.5rem; }
+        .policy-container p, .policy-container li { color: var(--secondary-brown); margin-bottom: var(--spacing-md); }
+        .policy-container ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: var(--spacing-md); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group"><label>Email Address</label><input type="email" id="auth-email" required></div>
+            <div class="auth-form-group"><label>Password</label><input type="password" id="auth-password" required></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+
+    <main class="container policy-container">
+        <h1>Terms of Use</h1>
+        <p>Welcome to Furlenzo. By accessing our website and purchasing our furniture, you agree to be bound by these Terms of Use.</p>
+        
+        <h2>1. Product Information and Variations</h2>
+        <p>Because our furniture is crafted from natural wood, slight variations in grain, color, and texture are inherent and considered a mark of authenticity, not a defect. The images on our website are representations, and actual products may vary slightly.</p>
+
+        <h2>2. Shipping and Delivery</h2>
+        <p>We strive to deliver your furniture safely and promptly. White-glove delivery services are available in select areas. You are responsible for ensuring the furniture will fit through all access points (doors, stairways, elevators).</p>
+
+        <h2>3. Returns and Cancellations</h2>
+        <p>Standard items may be returned within 14 days of delivery, subject to a restocking fee. Custom or made-to-order pieces are non-refundable and cannot be canceled once production has begun.</p>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

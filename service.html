@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service & Care - Furlenzo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service-header {
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            background-color: var(--surface-cream);
+            margin-bottom: var(--spacing-xl);
+            border-radius: 8px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            padding-bottom: var(--spacing-xl);
+        }
+
+        .service-card {
+            background: #fff;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-brown);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .service-card ul {
+            margin-top: var(--spacing-md);
+            padding-left: 1.5rem;
+            list-style-type: disc;
+            color: var(--secondary-brown);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">FURLENZO</a>
+            <nav id="nav-links" class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="location.html">Location</a>
+                <a href="service.html">Service</a>
+            </nav>
+            <div class="nav-icons">
+                <button id="account-icon-btn" class="icon-btn" title="Account">
+                    <i class="fas fa-user"></i>
+                    <div id="account-dropdown" class="account-dropdown">
+                        <a href="orders.html"><i class="fas fa-box"></i> Your Orders</a>
+                        <button onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    </div>
+                </button>
+                <button id="cart-icon-btn" class="icon-btn" title="Cart" onclick="document.getElementById('mini-cart-modal').classList.add('active'); document.getElementById('modal-overlay').classList.add('active');">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="mini-cart-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="mini-cart-items-container" class="mini-cart-items"></div>
+        <div class="mini-cart-actions">
+            <h4 id="mini-cart-total" style="margin-bottom: 10px;">Subtotal: ₹0</h4>
+            <a href="billing.html" class="btn btn-primary">Proceed to Checkout</a>
+            <button class="btn btn-secondary close-modal">Continue Shopping</button>
+        </div>
+    </div>
+    <div id="auth-modal" class="modal">
+        <div class="mini-cart-header">
+            <h3>Sign In / Register</h3>
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="auth-form">
+            <div class="auth-form-group">
+                <label for="auth-email">Email Address</label>
+                <input type="email" id="auth-email" required>
+            </div>
+            <div class="auth-form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">Sign In</button>
+            <div class="auth-toggle">New to Furlenzo? <a href="register.html">Create an account</a></div>
+        </form>
+    </div>
+
+    <!-- Service Content -->
+    <main class="container">
+        <div class="service-header">
+            <h1>Care & Maintenance</h1>
+            <p>Ensure your Furlenzo pieces last a lifetime.</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <i class="fas fa-tree"></i>
+                <h2>Solid Wood Care</h2>
+                <p>Natural wood expands and contracts with changes in humidity.</p>
+                <ul>
+                    <li>Dust regularly with a soft, dry cloth.</li>
+                    <li>Avoid direct sunlight and heat sources.</li>
+                    <li>Wipe spills immediately.</li>
+                    <li>Use coasters for hot and cold beverages.</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Warranty Information</h2>
+                <p>We stand behind the quality of our craftsmanship.</p>
+                <ul>
+                    <li>5-Year structural warranty on all wooden frames.</li>
+                    <li>1-Year warranty on fabrics and hardware.</li>
+                    <li>Covers manufacturing defects only.</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h2>Repair Services</h2>
+                <p>Expert restoration for your beloved pieces.</p>
+                <ul>
+                    <li>In-home polishing and touch-ups.</li>
+                    <li>Upholstery replacement.</li>
+                    <li>Hardware adjustments.</li>
+                    <li>Contact support to schedule a visit.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2026 Furlenzo. All rights reserved.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="accessibility.html">Accessibility</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-circle"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-circle"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
